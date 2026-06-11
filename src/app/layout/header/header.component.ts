@@ -17,6 +17,7 @@ import { Notification } from '../../core/models';
         <h2 class="font-semibold text-white text-sm hidden md:block truncate max-w-[180px]">
           {{ storeName }}
         </h2>
+        <img src="assets/logo.png" alt="ChaskiLIVE" class="w-6 h-6 rounded object-cover hidden md:block" />
         <span class="badge text-[10px]" [class]="getPlanBadgeClass()">{{ plan }}</span>
       </div>
 

@@ -3,6 +3,12 @@ import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
 
 export const routes: Routes = [
+  // Public routes (no auth required)
+  {
+    path: 'manual',
+    loadComponent: () => import('./features/manual/manual.component').then((m) => m.ManualComponent),
+    title: 'Manual de Uso — ChaskiLIVE',
+  },
   // Auth
   {
     path: 'auth',
@@ -62,12 +68,6 @@ export const routes: Routes = [
         path: 'profile',
         loadComponent: () => import('./features/profile/profile.component').then((m) => m.ProfileComponent),
         title: 'Mi Perfil — ChaskiLIVE',
-      },
-      // Manual
-      {
-        path: 'manual',
-        loadComponent: () => import('./features/manual/manual.component').then((m) => m.ManualComponent),
-        title: 'Manual de Uso — ChaskiLIVE',
       },
       // Subscription pages
       {

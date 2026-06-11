@@ -12,9 +12,7 @@ import { NgFor, NgIf } from '@angular/common';
       <!-- Header -->
       <div class="glass-card p-8 text-center relative overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-br from-brand-500/10 to-blue-500/5 pointer-events-none"></div>
-        <div class="w-16 h-16 rounded-2xl bg-gradient-brand flex items-center justify-center mx-auto mb-4 shadow-brand-lg">
-          <span class="text-white font-black text-3xl">C</span>
-        </div>
+        <img src="assets/logo.png" alt="ChaskiLIVE" class="w-20 h-20 rounded-2xl object-cover mx-auto mb-4 shadow-brand-lg" />
         <h1 class="text-3xl font-black text-gradient mb-2">Manual de ChaskiLIVE</h1>
         <p class="text-surface-400 max-w-xl mx-auto">
           El sistema operativo para vendedores de TikTok Live, Facebook Live y ventas rápidas
@@ -36,11 +34,11 @@ import { NgFor, NgIf } from '@angular/common';
       <div class="glass-card p-5">
         <h2 class="font-bold text-white mb-3">📋 Contenido del manual</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-          <a *ngFor="let item of toc" [href]="'#' + item.id"
-            class="flex items-center gap-2 p-2.5 rounded-lg hover:bg-surface-100 transition-colors text-sm text-surface-400 hover:text-white">
+          <button *ngFor="let item of toc" (click)="scrollTo(item.id)"
+            class="flex items-center gap-2 p-2.5 rounded-lg hover:bg-surface-100 transition-colors text-sm text-surface-400 hover:text-white text-left">
             <span>{{ item.icon }}</span>
             <span>{{ item.title }}</span>
-          </a>
+          </button>
         </div>
       </div>
 
@@ -348,6 +346,11 @@ export class ManualComponent {
     { title: 'Inicia el live en TikTok Y en ChaskiLIVE', desc: 'Abre TikTok Live en tu celular y a la vez presiona "Iniciar Live" en ChaskiLIVE.' },
     { title: 'Vende con un clic', desc: 'Cuando alguien quiera comprar, presiona el gran botón rojo VENDIDO. ¡Eso es todo!' },
   ];
+
+  scrollTo(id: string) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   getWaLink(planName: string): string {
     const msg = encodeURIComponent(`Hola, quiero adquirir el plan ${planName} de ChaskiLIVE`);

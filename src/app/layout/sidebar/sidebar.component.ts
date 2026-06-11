@@ -21,10 +21,10 @@ interface NavItem {
       [ngClass]="collapsed ? 'w-16' : 'w-60'"
     >
       <!-- Logo -->
-      <div class="flex items-center gap-3 px-4 py-5 border-b border-surface-100">
-        <div class="w-8 h-8 rounded-lg bg-gradient-brand flex items-center justify-center flex-shrink-0">
-          <span class="text-white font-black text-sm">C</span>
-        </div>
+      <div class="flex items-center gap-3 px-4 py-4 border-b border-surface-100">
+        <img src="assets/logo.png" alt="ChaskiLIVE"
+          class="flex-shrink-0 rounded-lg object-cover"
+          [class]="collapsed ? 'w-8 h-8' : 'w-9 h-9'" />
         <span *ngIf="!collapsed" class="text-gradient font-black text-lg tracking-tight">
           ChaskiLIVE
         </span>

@@ -16,9 +16,7 @@ import { AuthService } from '../../../core/services/auth.service';
       <div class="hidden md:flex flex-col justify-between w-[420px] flex-shrink-0 p-10 bg-surface-50 border-r border-surface-100">
         <div>
           <div class="flex items-center gap-3 mb-10">
-            <div class="w-10 h-10 rounded-xl bg-gradient-brand flex items-center justify-center shadow-brand">
-              <span class="text-white font-black text-lg">C</span>
-            </div>
+            <img src="assets/logo.png" alt="ChaskiLIVE" class="w-12 h-12 rounded-xl object-cover shadow-brand" />
             <span class="text-2xl font-black text-gradient">ChaskiLIVE</span>
           </div>
 
@@ -39,7 +37,7 @@ import { AuthService } from '../../../core/services/auth.service';
         </div>
 
         <div class="space-y-3">
-          <a href="/manual.html" target="_blank"
+          <a href="/manual" target="_blank"
             class="flex items-center gap-3 p-3 rounded-xl bg-surface-100 hover:bg-surface-200 transition-colors cursor-pointer">
             <span class="text-2xl">📖</span>
             <div>
@@ -66,15 +64,14 @@ import { AuthService } from '../../../core/services/auth.service';
       <div class="flex-1 flex items-center justify-center p-6 bg-surface">
         <div class="w-full max-w-sm">
 
-          <!-- Mobile logo -->
-          <div class="text-center mb-8 md:hidden">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-brand flex items-center justify-center mx-auto mb-3 shadow-brand-lg">
-              <span class="text-white font-black text-2xl">C</span>
-            </div>
-            <h1 class="text-2xl font-black text-gradient">ChaskiLIVE</h1>
+          <!-- Logo — visible siempre encima del formulario -->
+          <div class="text-center mb-8">
+            <img src="assets/logo.png" alt="ChaskiLIVE"
+              class="w-24 h-24 rounded-2xl object-cover mx-auto mb-4 shadow-brand-lg" />
+            <h1 class="text-2xl font-black text-gradient md:hidden">ChaskiLIVE</h1>
           </div>
 
-          <h2 class="text-xl font-bold text-white mb-6">Iniciar sesión</h2>
+          <h2 class="text-2xl font-black text-white mb-6">Iniciar sesión</h2>
 
           <!-- Error -->
           <div *ngIf="error()" class="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
@@ -126,7 +123,7 @@ import { AuthService } from '../../../core/services/auth.service';
 
             <!-- Manual and WhatsApp links (mobile) -->
             <div class="md:hidden space-y-2">
-              <a href="/manual.html" target="_blank"
+              <a href="/manual" target="_blank"
                 class="flex items-center justify-center gap-2 p-2.5 rounded-lg bg-surface-100 text-sm text-surface-400 hover:text-white transition-colors">
                 📖 Ver manual de uso
               </a>
